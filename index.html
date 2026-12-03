@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkMoveThrive</title>
+<meta name="description" content="Homework Club, Sports Skills and Dance after school, right at your child's school. Small groups, real feedback for parents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, clear, encouraging — a parent should trust it and a kid should like it.
+   IDEA: the school day timetable pinned to the classroom wall, plus three bold badges: Think, Move, Thrive.
+   PICTURE: a playground scene of three big round badges (book, ball, music) on a sunny ground.
+   COLOUR and TYPE: sunny yellow ground, ink-blue text; accents Think blue, Move coral, Thrive green. Fredoka titles, Nunito body.
+   LAYOUT: hero with badges, timetable card, one band per class, pricing, safety, policies, FAQ, booking, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf6,#14161f);--sun:light-dark(#ffd84d,#2a2a1a);--ink:light-dark(#1c2340,#f2f0e8);--soft:light-dark(#4a5170,#b9bccb);
+--card:light-dark(#ffffff,#1e2130);--line:light-dark(#e8e4d6,#2f3346);
+--think:light-dark(#2457c5,#7aa2ff);--move:light-dark(#e0502f,#ff8a6b);--thrive:light-dark(#1f8a4c,#5fd18f);
+--tbg:light-dark(#eaf0ff,#1b2440);--mbg:light-dark(#ffece6,#3a2019);--gbg:light-dark(#e6f6ec,#15301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,60px);font-weight:700}h2{font-size:clamp(30px,4vw,44px);font-weight:600}h3{font-size:22px;font-weight:600}
+p{margin:0}a{color:inherit}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px Fredoka,sans-serif}
+.logo b{color:var(--think)}.logo i{font-style:normal;color:var(--move)}.logo u{text-decoration:none;color:var(--thrive)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:6px 0}.links a:hover{color:var(--think)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font:600 17px Fredoka,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--move);color:#fff}.btn.main:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--think);outline-offset:3px}
+.hero{background:var(--sun);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .lead{font-size:20px;margin:18px 0 26px;max-width:560px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(36px,5vw,64px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(14px,2.5vw,32px);align-self:center;margin-bottom:clamp(36px,5vw,64px);max-width:520px;justify-self:center;width:100%}
+.trio figure:nth-child(2){margin-top:48px}.trio figure:nth-child(3){grid-column:1/-1;width:50%;justify-self:center;margin-top:-8px}
+.trio figure{margin:0;text-align:center}.trio svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(28,35,64,.18))}
+.trio figcaption{font:600 22px Fredoka,sans-serif;margin-top:10px}
+.icon{width:132px;height:132px;display:block;margin-bottom:16px;filter:drop-shadow(0 10px 14px rgba(28,35,64,.15))}
+.scene{width:100%;height:auto;display:block;color:var(--ink)}
+.tt{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);box-shadow:0 18px 40px -24px rgba(28,35,64,.35);margin-top:-1px}
+.tt table{width:100%;border-collapse:collapse;margin-top:18px}
+.tt th,.tt td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tt th{font:600 16px Fredoka,sans-serif;white-space:nowrap}
+.tt td small{display:block;color:var(--soft);font-size:14px}
+.tag{display:inline-block;border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+.t{background:var(--tbg);color:var(--think)}.m{background:var(--mbg);color:var(--move)}.g{background:var(--gbg);color:var(--thrive)}
+.note{color:var(--soft);font-size:15px;margin-top:14px}
+.intro{max-width:720px;font-size:19px;margin-top:14px;color:var(--soft)}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cls .side{position:sticky;top:96px}
+.pill{display:inline-block;font:600 15px Fredoka,sans-serif;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{font-size:16px;color:var(--soft)}
+.steps{counter-reset:s;display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 19px Fredoka,sans-serif;background:var(--think);color:#fff}
+.weeks{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.weeks div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.weeks b{font:600 15px Fredoka,sans-serif;white-space:nowrap}
+.weeks span{font-size:16px}.weeks em{display:block;font-style:normal;color:var(--soft);font-size:15px}
+.hour{display:grid;gap:8px;margin-top:18px}
+.hour div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline}
+.hour b{font:600 15px Fredoka,sans-serif;white-space:nowrap}
+.sample{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.sample dl{margin:12px 0 0;display:grid;gap:10px}.sample dt{font-weight:700}.sample dd{margin:0;color:var(--soft)}
+.alt{background:light-dark(#f6f3e9,#181b27)}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.price{background:var(--card);border-radius:20px;padding:26px;border:2px solid var(--line)}
+.price .amt{font:700 40px Fredoka,sans-serif;margin:8px 0 2px;white-space:nowrap}
+.price .per{color:var(--soft);font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.safe div{display:flex;gap:12px;align-items:flex-start}.safe svg{flex:none;margin-top:3px}
+.pol{columns:2 300px;column-gap:32px;margin-top:22px;padding:0;list-style:none}
+.pol li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}.pol b{display:block}
+.pol span{color:var(--soft);font-size:15px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font:600 19px Fredoka,sans-serif;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";color:var(--move);font-size:26px;line-height:1}details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--soft)}
+.book{background:var(--think);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.book p{font-size:18px;opacity:.92;max-width:560px;margin-top:10px}
+.book .btn.main{background:var(--sun);color:#1c2340}
+footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.hero .wrap,.cls{grid-template-columns:minmax(0,1fr)}.cls .side{position:static}.trio{max-width:560px}}
+@media(max-width:600px){.links{display:none}.tt th,.tag{white-space:normal}.tt{padding:16px}.tt td small{font-size:13px}.tt th,.tt td{padding:10px 6px}.tt table{font-size:15px}.weeks div,.hour div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<symbol id="i-think" viewBox="0 0 200 200">
+ <circle cx="100" cy="100" r="96" fill="#2457c5"/><circle cx="100" cy="100" r="96" fill="url(#sh)"/>
+ <g stroke="#ffd84d" stroke-width="4" stroke-linecap="round"><path d="M146 18v-8M168 30l6-6M124 30l-6-6M176 50h8M116 50h-8"/></g>
+ <circle cx="146" cy="48" r="17" fill="#ffd84d"/><rect x="139" y="64" width="14" height="9" rx="2" fill="#fff"/><path d="M141 48l5 6 5-6" stroke="#e8a800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M60 150 Q62 116 90 112 Q118 116 120 150 Z" fill="#ffd84d"/>
+ <circle cx="90" cy="88" r="21" fill="#f2c29b"/>
+ <path d="M68 86 Q70 62 92 64 Q114 66 112 86 Q104 74 90 76 Q76 76 68 86Z" fill="#3b2314"/>
+ <circle cx="83" cy="91" r="2.6" fill="#1c2340"/><circle cx="97" cy="91" r="2.6" fill="#1c2340"/><path d="M84 100 Q90 105 96 100" stroke="#1c2340" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M58 142 L90 132 L90 146 Z" fill="#fff"/><path d="M122 142 L90 132 L90 146 Z" fill="#eaf0ff"/>
+ <path d="M66 141l18-5M68 145l16-4M98 136l16 5M98 140l14 4" stroke="#2457c5" stroke-width="2" stroke-linecap="round"/>
+ <path d="M112 132 L130 112" stroke="#e0502f" stroke-width="6" stroke-linecap="round"/><path d="M130 112 L134 107" stroke="#1c2340" stroke-width="6" stroke-linecap="round"/>
+ <rect x="28" y="146" width="144" height="11" rx="5" fill="#fff"/><path d="M44 157v24M156 157v24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-move" viewBox="0 0 200 200">
+ <circle cx="100" cy="100" r="96" fill="#e0502f"/><circle cx="100" cy="100" r="96" fill="url(#sh)"/>
+ <ellipse cx="100" cy="182" rx="74" ry="12" fill="#ff9b80"/>
+ <path d="M150 34 a14 14 0 1 0 0.1 0Z" fill="#ffd84d"/><path d="M140 40 q10 4 20 -6" stroke="#e8a800" stroke-width="2" fill="none"/>
+ <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M118 62 q10 -14 22 -18"/><path d="M110 54 q8 -10 18 -14"/></g>
+ <path d="M96 124 L80 156 L66 168" stroke="#1c2340" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M96 124 L118 150 L132 168" stroke="#1c2340" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M62 170h12M128 170h12" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+ <path d="M86 90 L98 126" stroke="#2457c5" stroke-width="24" stroke-linecap="round"/>
+ <path d="M92 96 L118 76 L128 54" stroke="#8d5524" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M86 100 L66 110 L56 124" stroke="#8d5524" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="82" cy="70" r="18" fill="#8d5524"/>
+ <path d="M64 66 Q66 48 84 50 Q100 52 100 66 Q92 58 82 60 Q72 60 64 66Z" fill="#1c1410"/>
+ <circle cx="80" cy="72" r="2.5" fill="#1c2340"/><circle cx="92" cy="71" r="2.5" fill="#1c2340"/><path d="M80 80 Q86 85 92 79" stroke="#1c2340" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-thrive" viewBox="0 0 200 200">
+ <circle cx="100" cy="100" r="96" fill="#1f8a4c"/><circle cx="100" cy="100" r="96" fill="url(#sh)"/>
+ <g fill="#fff"><ellipse cx="40" cy="110" rx="8" ry="6"/><path d="M46 110V80l12-4v8l-8 3v23" /><ellipse cx="160" cy="94" rx="8" ry="6"/><path d="M166 94V64l12-4v8l-8 3v23"/></g>
+ <g fill="#ffd84d"><path d="M52 50l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M150 132l2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/></g>
+ <path d="M100 122 L86 152 L80 174" stroke="#1c2340" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M100 122 L126 136 L148 128" stroke="#1c2340" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M82 116 Q100 132 118 116 L114 104 H86Z" fill="#e0502f"/>
+ <path d="M100 82 L100 112" stroke="#ffd84d" stroke-width="24" stroke-linecap="round"/>
+ <path d="M96 90 L74 70 L66 46" stroke="#c68642" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M104 90 L126 70 L136 48" stroke="#c68642" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="100" cy="62" r="18" fill="#c68642"/>
+ <path d="M80 60 Q80 40 100 41 Q120 42 120 60 Q110 50 100 52 Q90 52 80 60Z" fill="#2b1a10"/><circle cx="120" cy="52" r="7" fill="#2b1a10"/>
+ <circle cx="94" cy="64" r="2.5" fill="#1c2340"/><circle cx="106" cy="64" r="2.5" fill="#1c2340"/><path d="M93 71 Q100 77 107 71" stroke="#1c2340" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+<header><nav>
+  <a class="logo" href="#top" aria-label="ThinkMoveThrive home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="7" fill="#2457c5"/><circle cx="17" cy="11" r="7" fill="#e0502f"/><circle cx="25" cy="17" r="7" fill="#1f8a4c"/></svg><span><b>Think</b><i>Move</i><u>Thrive</u></span></a>
+  <div class="links"><a href="#timetable">Timetable</a><a href="#homework">Homework Club</a><a href="#sports">Sports Skills</a><a href="#dance">Dance</a><a href="#pricing">Pricing</a><a href="#safety">Safety</a><a href="#faq">FAQ</a></div>
+  <a class="btn main book-link" href="#book">Book now</a>
+</nav></header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="chips"><span class="chip">After school, at your school</span><span class="chip">Years 1–4</span><span class="chip">From Term 1 2027</span></div>
+      <h1>Homework that makes sense. Sport skills done right. Dance that builds confidence.</h1>
+      <p class="lead">ThinkMoveThrive runs small, friendly after-school classes right at your child's school, from the 3pm bell to 5:10pm. And you get a short note after every class on how they went.</p>
+      <div class="cta"><a class="btn main book-link" href="#book">Book for Term 1</a><a class="btn ghost" href="#timetable">See the timetable</a></div>
+    </div>
+    <div class="trio">
+      <figure><svg viewBox="0 0 200 200" role="img" aria-label="A child at a desk with a book and a bright idea"><use href="#i-think"/></svg><figcaption>Think</figcaption></figure>
+      <figure><svg viewBox="0 0 200 200" role="img" aria-label="A child throwing a ball"><use href="#i-move"/></svg><figcaption>Move</figcaption></figure>
+      <figure><svg viewBox="0 0 200 200" role="img" aria-label="A child dancing to music"><use href="#i-thrive"/></svg><figcaption>Thrive</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="timetable">
+  <div class="wrap">
+    <div class="tt">
+      <h2>The afternoon timetable</h2>
+      <p class="intro">Staff collect children at the 3pm bell. Every afternoon starts with 10 minutes to eat and stretch. Book one class (pick-up 4:10pm) or two (pick-up 5:10pm).</p>
+      <table>
+        <thead><tr><th>Group</th><th>3:00–4:10pm</th><th>4:10–5:10pm</th></tr></thead>
+        <tbody>
+          <tr><th>Years 1–2</th><td><span class="tag t">Homework Club</span><small>Includes 10 min to eat and stretch</small></td><td><span class="tag m">Sports Skills</span> or <span class="tag g">Dance</span><small>Optional second class</small></td></tr>
+          <tr><th>Years 3–4</th><td><span class="tag m">Sports Skills</span> or <span class="tag g">Dance</span><small>Includes 10 min to eat and stretch</small></td><td><span class="tag t">Homework Club</span><small>Optional second class</small></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Days vary by school and are shown on the booking page for your school.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="homework">
+  <div class="wrap cls">
+    <div class="side">
+      <svg class="icon" viewBox="0 0 200 200" aria-hidden="true"><use href="#i-think"/></svg>
+      <span class="pill t">Think</span>
+      <h2>Homework Club</h2>
+      <p class="intro">We don't do the homework for them. We make sure they understand what's being asked and how to answer it, then practise until it sticks, in a happy, positive room.</p>
+      <ol class="steps">
+        <li><div><b>Understand the task.</b> What is the question really asking? What does a good answer look like?</div></li>
+        <li><div><b>Find the gap.</b> When they get stuck, we find the skill underneath and teach that.</div></li>
+        <li><div><b>Practise until it's clear.</b> Extra questions on that skill until they can do it on their own.</div></li>
+        <li><div><b>Stretch further.</b> Got it already? A harder challenge to take it further.</div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="cards">
+        <div class="card"><h3>Tell us what to focus on</h3><p>Times tables, spelling, a test coming up? Kids often listen to us more than to Mum or Dad. Tell us when you book or reply to any note, and we'll build it in.</p></div>
+        <div class="card"><h3>Small groups</h3><p>Every child gets one-on-one time with a tutor during the hour.</p></div>
+        <div class="card" style="grid-column:1/-1"><h3>A baseline from day one</h3><p>When you book, upload your child's most recent school report, or reply to your booking email with a copy. It shows us where they're strong and where to help first, so we can track real progress from the first class.</p></div>
+      </div>
+      <h3 style="margin-top:28px">How the hour runs</h3>
+      <div class="hour">
+        <div><b>First 10 min</b><span>Check in: what's due, what's hard, what we'll aim to understand today.</span></div>
+        <div><b>Next 30 min</b><span>Guided work. They do the work; tutors check understanding and step in when they're stuck.</span></div>
+        <div><b>Next 12 min</b><span>Fix the gaps with short practice sets, until they can do it unaided.</span></div>
+        <div><b>Last 8 min</b><span>A stretch question for those ready, then a quick "explain it back".</span></div>
+      </div>
+      <div class="sample">
+        <h3>The note you'll get after every class</h3>
+        <dl>
+          <dt>Where they went well</dt><dd>Found equivalent fractions on her own using multiplication.</dd>
+          <dt>Where they struggled</dt><dd>Adding fractions: wasn't sure why the bottom number stays the same. We used diagrams and she got 6 out of 6 practice questions right.</dd>
+          <dt>What to ask them</dt><dd>"How would you add one quarter and two quarters?"</dd>
+        </dl>
+        <p class="note">Example note.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sports">
+  <div class="wrap cls">
+    <div class="side">
+      <svg class="icon" viewBox="0 0 200 200" aria-hidden="true"><use href="#i-move"/></svg>
+      <span class="pill m">Move</span>
+      <h2>Sports Skills, Strategy &amp; Confidence</h2>
+      <p class="intro">This isn't just the basics. Every child gets better at every skill, whether they're just beginning, already capable or already great. We coach each child at their level and push them to the next one.</p>
+      <div class="hour" style="margin-top:18px">
+        <div><b>Beginning</b><span>Learn the right technique from the start, with plenty of turns and encouragement.</span></div>
+        <div><b>Capable</b><span>Sharpen accuracy, power, speed and consistency, on both sides of the body.</span></div>
+        <div><b>Great</b><span>Advanced technique, skills under pressure, smart game decisions and helping lead others.</span></div>
+      </div>
+      <h3 style="margin-top:24px">Every class</h3>
+      <div class="hour">
+        <div><b>Warm-up</b><span>Fun movement games to get ready.</span></div>
+        <div><b>Learn it</b><span>The skill of the week, shown step by step.</span></div>
+        <div><b>Practise it</b><span>Small-group drills with lots of turns and coaching.</span></div>
+        <div><b>Play it</b><span>A game that uses the skill, with simple strategy: space, teamwork, decisions.</span></div>
+        <div><b>Cool down</b><span>Stretch and a "what got better today" check.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="cards">
+        <div class="card" style="grid-column:1/-1"><h3>Throwing and catching</h3><p><b>Tennis ball:</b> overarm and underarm throws, aiming at targets, and one-handed catching.<br><b>Basketball:</b> chest, bounce and overhead passes, and catching on the move.<br><b>Football:</b> passing accurately to a teammate and catching (marking) high and low balls.<br><b>Frisbee:</b> backhand and forehand throws that fly flat, and two-handed and one-handed catches.</p></div>
+        <div class="card"><h3>Hitting</h3><p>Cricket batting stance and a straight bat; tennis and pickleball ready position, forehand and backhand.</p></div>
+        <div class="card"><h3>Dribbling</h3><p>Soccer close control with both feet; basketball dribbling with eyes up.</p></div>
+        <div class="card"><h3>Shooting</h3><p>Soccer shooting, basketball set shot and netball shooting technique.</p></div>
+        <div class="card"><h3>Sprinting and breathing</h3><p>Fast starts, arm drive, and breathing rhythm so running feels easier.</p></div>
+        <div class="card"><h3>Strategy and game sense</h3><p>Finding space, reading the play, teamwork and making good decisions in a game.</p></div>
+      </div>
+      <h3 style="margin-top:28px">A term at a glance</h3>
+      <div class="weeks">
+        <div><b>Weeks 1–2</b><span>Throwing and catching: tennis ball, basketball, football and frisbee</span></div>
+        <div><b>Weeks 3–4</b><span>Hitting: cricket, tennis and pickleball</span></div>
+        <div><b>Weeks 5–6</b><span>Dribbling and shooting: soccer, basketball and netball</span></div>
+        <div><b>Weeks 7–8</b><span>Sprinting, breathing and agility</span></div>
+        <div><b>Weeks 9–10</b><span>Strategy games and a personal-best skills challenge</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="dance">
+  <div class="wrap cls">
+    <div class="side">
+      <svg class="icon" viewBox="0 0 200 200" aria-hidden="true"><use href="#i-thrive"/></svg>
+      <span class="pill g">Thrive</span>
+      <h2>Dance</h2>
+      <p class="intro">This isn't just the basics. Real dance training across five styles, taught the way leading dance schools teach young dancers: technique, rhythm, flexibility, self-expression and performance. Every dancer is pushed to the next level, whether they're new to dance or already dance outside school.</p>
+      <div class="hour" style="margin-top:18px">
+        <div><b>New to dance</b><span>Strong foundations: posture, rhythm, counting music and learning routines with confidence.</span></div>
+        <div><b>Some experience</b><span>Cleaner technique, turns, leaps, flexibility and picking up choreography faster.</span></div>
+        <div><b>Experienced</b><span>More complex choreography, performance quality, and leading sections of the routine.</span></div>
+      </div>
+      <p class="note">Music and moves are always age-appropriate. Kids wear comfortable clothes and sneakers.</p>
+    </div>
+    <div>
+      <div class="weeks">
+        <div><b>Weeks 1–2</b><span>Jazz<em>Sharp, high-energy moves, kicks, turns and big smiles.</em></span></div>
+        <div><b>Weeks 3–4</b><span>Hip hop<em>Grooves, freezes and footwork to clean, kid-friendly music.</em></span></div>
+        <div><b>Weeks 5–6</b><span>Contemporary<em>Flowing movement, floor work and telling a story through dance.</em></span></div>
+        <div><b>Weeks 7–8</b><span>Musical theatre<em>Character, expression and routines from family-friendly shows.</em></span></div>
+        <div><b>Weeks 9–10</b><span>Ballet basics and showcase<em>Posture and positions, then a short performance for families in the last class.</em></span></div>
+      </div>
+      <div class="cards" style="margin-top:22px">
+        <div class="card"><h3>Confidence on show</h3><p>Performing in front of friends, then family, in small, safe steps.</p></div>
+        <div class="card"><h3>Coordination and fitness</h3><p>Balance, rhythm and stamina that help in every sport.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="next" style="padding-bottom:0">
+  <div class="wrap">
+    <h2>Starting with three classes, with more on the way</h2>
+    <p class="intro">Homework Club, Sports Skills and Dance all start in Term 1 2027. These are coming next:</p>
+    <div class="cards" style="margin-top:24px">
+      <div class="card"><h3>Gymnastics</h3><p>Balance, rolls, jumps and body control, taught safely step by step.</p></div>
+      <div class="card"><h3>Life Skills</h3><p>Practical skills kids use every day, building independence and confidence.</p></div>
+      <div class="card"><h3>Science</h3><p>Hands-on experiments that make kids curious about how the world works.</p></div>
+    </div>
+    <p class="note">Want one of these at your school? Tell us when you book.</p>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Simple term pricing</h2>
+    <p class="intro">Booked and paid by the term through Enrolmy. Each class runs once a week.</p>
+    <div class="prices">
+      <div class="price"><span class="tag t">One class</span><div class="amt">$300</div><div class="per">per term</div><p class="note">Homework Club, Sports Skills or Dance. Pick-up 4:10pm.</p></div>
+      <div class="price" style="border-color:var(--move)"><span class="tag m">Two classes, same day</span><div class="amt">$500</div><div class="per">per term, save $100</div><p class="note">Homework Club plus Sports Skills or Dance. Pick-up 5:10pm.</p></div>
+    </div>
+    <p class="note">Each class needs a minimum of 6 children to go ahead. We'll confirm at least a week before term, and if a class doesn't go ahead you get a full refund. If we cancel a single session, we make it up or credit you. See our Cancellation &amp; Refund Policy.</p>
+  </div>
+</section>
+
+<section class="band alt" id="safety">
+  <div class="wrap">
+    <h2>Safe hands, every afternoon</h2>
+    <div class="safe">
+      <div><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Every staff member has a verified paid Working With Children Check.</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>A qualified first-aider at every class, with your child's action plans on hand.</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Collected at the bell, roll marked, and signed out only to adults you list.</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>We follow the NSW Child Safe Standards and the school's own emergency plans.</span></div>
+    </div>
+    <h3 style="margin-top:40px">Our policies</h3>
+    <ul class="pol">
+      <li><b>Child Safe Policy &amp; Code of Conduct</b><span>How staff behave and how concerns are reported.</span></li>
+      <li><b>Working With Children Check Policy</b><span>Every adult checked and verified before they start.</span></li>
+      <li><b>First Aid &amp; Medical Policy</b><span>Allergies, action plans, medication and injuries.</span></li>
+      <li><b>Pick-up and Drop-off Procedure</b><span>Collection at the bell, sign-out and late pick-up.</span></li>
+      <li><b>Behaviour &amp; Wellbeing Policy</b><span>Positive guidance, inclusion and bullying.</span></li>
+      <li><b>Incident &amp; Emergency Procedure</b><span>Evacuation, lockdown, missing child and records.</span></li>
+      <li><b>Privacy Policy</b><span>What we collect, who sees it, photos and consent.</span></li>
+      <li><b>Communication &amp; Complaints Policy</b><span>Session notes, response times and raising concerns.</span></li>
+      <li><b>Cancellation &amp; Refund Policy</b><span>Missed sessions, cancelled sessions and refunds.</span></li>
+      <li><b>Cleaning &amp; Pack-up Procedure</b><span>Leaving every room as we found it.</span></li>
+    </ul>
+    <p class="note">Full copies are sent with every booking confirmation, or email us for a copy.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="margin-bottom:12px">Questions parents ask</h2>
+    <details open><summary>Will you do my child's homework for them?</summary><p>No. They do the work. We make sure they understand what's being asked and how to answer it, so what they hand in is genuinely theirs.</p></details>
+    <details><summary>What if they don't have homework that day?</summary><p>We use the time for practice on skills they found hard, anything you've asked us to focus on, or extension work.</p></details>
+    <details><summary>Can my child do two classes?</summary><p>Yes. Years 1–2 can add Sports Skills or Dance after Homework Club, and Years 3–4 can add Homework Club after Sports Skills or Dance. Pick-up is then 5:10pm.</p></details>
+    <details><summary>What should they bring?</summary><p>Afternoon tea, a named water bottle, their homework, and sneakers for Sports Skills or Dance. Any asthma reliever or adrenaline auto-injector must come to every class.</p></details>
+    <details><summary>How do you get my child from class?</summary><p>Staff collect children at the 3pm bell from an agreed meeting point (Years 1–2 from their classroom where the school prefers), mark the roll, and call you if your child isn't there.</p></details>
+    <details><summary>What if not enough children sign up?</summary><p>Each class needs at least 6 children to run. We'll let you know at least a week before term. If a class doesn't go ahead, you get a full refund, or you can move to another class.</p></details>
+    <details><summary>Why do you ask for a school report?</summary><p>It gives us a baseline: where your child is strong and where they need help first. It's optional, kept private, and only seen by the director and your child's tutor.</p></details>
+    <details><summary>What if they miss a class?</summary><p>Classes missed for sickness or other commitments aren't refunded. If we cancel a class, we run a make-up or credit you.</p></details>
+  </div>
+</section>
+
+<section class="band" id="book" style="padding-top:0">
+  <div class="wrap book">
+    <div><h2>Book your spot for Term 1 2027</h2><p id="bookmsg">Places are limited so every child gets proper attention. Tell us anything you'd like us to focus on when you book.</p></div>
+    <a class="btn main book-link" id="bookbtn" href="#book">Book now on Enrolmy</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2027 ThinkMoveThrive · After-school Homework Club, Sports Skills and Dance</span><span>hello@thinkmovethrive.au</span></div></footer>
+
+<script>
+{
+  // Paste your Enrolmy booking page link between the quotes once your account is set up.
+  const BOOKING_URL = "";
+  const links = document.querySelectorAll('.book-link');
+  if (BOOKING_URL) {
+    links.forEach(a => { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+  } else {
+    document.getElementById('bookbtn').textContent = "Bookings open soon";
+    document.getElementById('bookmsg').textContent = "Bookings for Term 1 2027 open soon. Email hello@thinkmovethrive.au to be the first to know.";
+  }
+}
+</script>
+</body>
+</html>
